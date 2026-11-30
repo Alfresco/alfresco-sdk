@@ -14,6 +14,7 @@ This project is released under the [Apache License, Version 2.0](http://www.apac
 If you are an Enterprise customer check the [Support](#alfresco-enterprise-customers-and-partners-support) section.
 
 ## News
+- 2026-11: Alfresco SDK 4.17.0 released
 - 2026-06: Alfresco SDK 4.16.0 released
 - 2026-03: Alfresco SDK 4.15.0 released
 - 2026-03: Alfresco SDK 4.14.0 released
