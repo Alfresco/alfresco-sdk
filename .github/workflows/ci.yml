@@ -69,6 +69,12 @@ jobs:
         include:
           - name: "current version Java 21"
             java-version: 21
+          - name: "26.3 Enterprise Java 21"
+            java-version: 21
+            suite: -Penterprise-263-tests
+          - name: "26.3 Community Java 21"
+            java-version: 21
+            suite: -Pcommunity-263-tests
           - name: "26.1 Enterprise Java 21"
             java-version: 21
             suite: -Penterprise-261-tests
@@ -163,9 +169,9 @@ jobs:
       release_tag: ${{ steps.release_meta.outputs.release_tag }}
     if: >
       needs.tests.result == 'success' &&
-      (github.ref_name == 'master' || startsWith(github.ref_name, 'fix/') || startsWith(github.ref_name, 'feature/')) &&
+      github.event_name == 'push' &&
+      github.ref_name == 'master' &&
       !contains(github.event.head_commit.message, '[no release]') &&
-      github.event_name != 'pull_request' &&
       contains(github.event.head_commit.message, '[release]')
     steps:
       - name: "Generate GitHub App token"
@@ -211,6 +217,8 @@ jobs:
       contents: read
     if: >
       needs.tests.result == 'success' &&
+      github.event_name == 'push' &&
+      github.ref_name == 'master' &&
       contains(github.event.head_commit.message, '[publish]') &&
       (needs.release.result == 'success' || needs.release.result == 'skipped')
     outputs:
@@ -247,6 +255,8 @@ jobs:
       contents: read
     if: >
       needs.tests.result == 'success' &&
+      github.event_name == 'push' &&
+      github.ref_name == 'master' &&
       contains(github.event.head_commit.message, '[publish]') &&
       needs.check_version.result == 'success' &&
       needs.check_version.outputs.is_ga == 'true' &&
